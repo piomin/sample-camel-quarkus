@@ -6,7 +6,10 @@ import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
+
 import static io.restassured.RestAssured.given;
+import static org.awaitility.Awaitility.await;
 
 @QuarkusTest
 public class OrderRouteTests {
@@ -17,8 +20,10 @@ public class OrderRouteTests {
         o.setId(1L);
         o.setStatus(OrderStatus.IN_PROGRESS);
 
-        given().contentType(ContentType.JSON).body(o).post("/orders/confirm")
-                .then()
-                .statusCode(201);
+        // the order is created asynchronously by the timer route
+        await().atMost(Duration.ofSeconds(15)).untilAsserted(() ->
+                given().contentType(ContentType.JSON).body(o).post("/orders/confirm")
+                        .then()
+                        .statusCode(201));
     }
 }

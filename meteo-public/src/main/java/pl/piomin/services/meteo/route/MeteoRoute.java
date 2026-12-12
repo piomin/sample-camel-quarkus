@@ -4,7 +4,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.apache.camel.Exchange;
 import org.apache.camel.builder.RouteBuilder;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.rest.RestBindingMode;
 import pl.piomin.services.meteo.model.RunningRatingRequest;
 import pl.piomin.services.meteo.model.RunningRatingResponse;

@@ -4,7 +4,7 @@ import com.github.piomin.entity.model.order.Order;
 import com.github.piomin.entity.model.order.OrderStatus;
 import org.apache.camel.Exchange;
 import org.apache.camel.builder.RouteBuilder;
-import org.apache.camel.component.jackson.JacksonDataFormat;
+import org.apache.camel.component.jackson3.JacksonDataFormat;
 import org.apache.camel.model.rest.RestBindingMode;
 import org.eclipse.microprofile.config.ConfigProvider;
 
